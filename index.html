@@ -41,14 +41,6 @@
       padding: 20px;
     }
 
-    .top-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: #9c8e80;
-      margin-bottom: 14px;
-    }
-
     .scene {
       width: 410px;
       max-width: 95vw;
@@ -126,7 +118,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
       cursor: pointer;
     }
 
@@ -196,7 +187,6 @@
 
     .crate-item {
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 2;
@@ -212,7 +202,7 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* 1. Small green medicine bottle */
+    /* Small green medicine bottle */
     .med-bottle {
       width: 24px;
       height: 36px;
@@ -246,7 +236,7 @@
       border-radius: 2px;
     }
 
-    /* 2. Blue scissors */
+    /* Blue scissors */
     .blue-scissors {
       width: 38px;
       height: 34px;
@@ -286,7 +276,7 @@
       transform-origin: bottom center;
     }
 
-    /* 3. Yellow book */
+    /* Yellow book */
     .yellow-book {
       width: 30px;
       height: 38px;
@@ -307,14 +297,6 @@
       height: 2px;
       background: rgba(66, 32, 6, 0.45);
       box-shadow: 0 6px 0 rgba(66, 32, 6, 0.45), 0 12px 0 rgba(66, 32, 6, 0.45);
-    }
-
-    .item-caption {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #f3eadc;
-      letter-spacing: 0.05em;
     }
 
     .doors-layer {
@@ -546,8 +528,6 @@
   </style>
 </head>
 <body>
-  <div class="top-label">404 Walls // Wardrobe &amp; Chain Tag</div>
-
   <div class="scene">
     <div class="wardrobe" id="wardrobe">
       <div class="wardrobe-crown"></div>
@@ -559,7 +539,6 @@
               <span class="crate-lid-label">BOX 1</span>
               <div class="crate-item">
                 <div class="med-bottle"></div>
-                <span class="item-caption">GREEN MEDS</span>
               </div>
             </div>
           </div>
@@ -574,7 +553,6 @@
                   <span class="ring r1"></span>
                   <span class="ring r2"></span>
                 </div>
-                <span class="item-caption">BLUE SCISSORS</span>
               </div>
             </div>
           </div>
@@ -584,7 +562,6 @@
               <span class="crate-lid-label">BOX 3</span>
               <div class="crate-item">
                 <div class="yellow-book"></div>
-                <span class="item-caption">YELLOW BOOK</span>
               </div>
             </div>
           </div>
@@ -616,17 +593,17 @@
         inputmode="numeric"
         class="code-field"
         id="codeInput"
-        placeholder="Draw on tag or type code..."
+        placeholder="1330149"
         autocomplete="off"
       />
     </div>
 
     <div class="actions">
       <button type="button" class="ctrl-btn" id="clearBtn">Clear</button>
-      <button type="button" class="ctrl-btn primary" id="openBtn">Unlock Wardrobe</button>
+      <button type="button" class="ctrl-btn primary" id="openBtn">Open</button>
     </div>
 
-    <div class="status-bar" id="statusBar">DRAW ON CARDBOARD TAG OR ENTER CODE</div>
+    <div class="status-bar" id="statusBar">1330149</div>
   </div>
 
   <script>
@@ -725,7 +702,7 @@
       wardrobe.classList.remove("open");
       resetBoxes();
       statusBar.className = "status-bar";
-      statusBar.textContent = "CLEARED — DRAW OR ENTER EXACT CODE";
+      statusBar.textContent = REQUIRED_CODE;
       redrawAll();
     }
 
@@ -735,13 +712,6 @@
       slot.addEventListener("click", () => {
         if (!wardrobe.classList.contains("open")) return;
         slot.classList.toggle("opened");
-        const boxNum = slot.dataset.box;
-        if (slot.classList.contains("opened")) {
-          if (boxNum === "1") statusBar.textContent = "BOX 1 OPENED: SMALL GREEN MEDICINE BOTTLE";
-          if (boxNum === "2") statusBar.textContent = "BOX 2 OPENED: BLUE SCISSORS";
-          if (boxNum === "3") statusBar.textContent = "BOX 3 OPENED: YELLOW BOOK";
-          statusBar.className = "status-bar ok";
-        }
       });
     });
 
@@ -753,39 +723,17 @@
         wardrobe.classList.add("open");
         resetBoxes();
         statusBar.className = "status-bar ok";
-        statusBar.textContent = "UNLOCKED — CLICK EACH BOX TO OPEN";
+        statusBar.textContent = "1330149";
         return;
       }
 
-      if (typed.length > 0 && typed !== REQUIRED_CODE) {
-        wardrobe.classList.remove("open");
-        resetBoxes();
-        statusBar.className = "status-bar err";
-        statusBar.textContent = "DENIED — ONLY 1330149 UNLOCKS";
-        wardrobe.classList.remove("shake");
-        void wardrobe.offsetWidth;
-        wardrobe.classList.add("shake");
-        return;
-      }
-
-      if (hasInk) {
-        codeInput.focus();
-        wardrobe.classList.remove("open");
-        resetBoxes();
-        statusBar.className = "status-bar err";
-        statusBar.textContent = "CONFIRM EXACT CODE 1330149 IN INPUT FIELD";
-        wardrobe.classList.remove("shake");
-        void wardrobe.offsetWidth;
-        wardrobe.classList.add("shake");
-      } else {
-        wardrobe.classList.remove("open");
-        resetBoxes();
-        statusBar.className = "status-bar err";
-        statusBar.textContent = "ENTER CODE 1330149 TO UNLOCK";
-        wardrobe.classList.remove("shake");
-        void wardrobe.offsetWidth;
-        wardrobe.classList.add("shake");
-      }
+      wardrobe.classList.remove("open");
+      resetBoxes();
+      statusBar.className = "status-bar err";
+      statusBar.textContent = "1330149";
+      wardrobe.classList.remove("shake");
+      void wardrobe.offsetWidth;
+      wardrobe.classList.add("shake");
     }
 
     openBtn.addEventListener("click", verifyCode);
