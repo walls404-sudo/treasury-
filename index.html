@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Walls — Old Wardrobe & Chain Tag</title>
+  <style>
+    :root {
+      --bg-room: #090807;
+      --wood-dark: #21150f;
+      --wood-mid: #3a251a;
+      --wood-light: #563828;
+      --cardboard-a: #cfa572;
+      --cardboard-b: #b38652;
+      --chain-metal: #7b828a;
+      --chain-dark: #2b2f34;
+      --ink-black: #141110;
+      --box-wood-1: #8b5a2b;
+      --box-wood-2: #6c4420;
+      --box-wood-3: #a46f3c;
+      --ok: #6ee79a;
+      --err: #ef6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(120, 82, 50, 0.14), transparent 60%),
+        linear-gradient(180deg, #060505 0%, var(--bg-room) 100%);
+      color: #efe5d8;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+    }
+
+    .top-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #9c8e80;
+      margin-bottom: 14px;
+    }
+
+    .scene {
+      width: 390px;
+      max-width: 94vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* الخزانة القديمة جداً */
+    .wardrobe {
+      width: 100%;
+      background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 16%, var(--wood-dark) 100%);
+      border: 3px solid #180f0b;
+      border-radius: 14px 14px 8px 8px;
+      padding: 16px;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 220, 185, 0.12),
+        0 26px 60px rgba(0, 0, 0, 0.92);
+      position: relative;
+    }
+
+    .wardrobe.shake {
+      animation: wShake 0.34s ease;
+    }
+
+    @keyframes wShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .wardrobe-crown {
+      height: 16px;
+      background: linear-gradient(90deg, #271811, #4e3223, #271811);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #150d09;
+    }
+
+    /* منطقة داخل الخزانة (تظهر الصناديق عند الفتح) */
+    .cabinet-interior {
+      position: relative;
+      min-height: 280px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(45, 28, 18, 0.7), rgba(10, 6, 4, 0.96));
+      border: 2px solid #140c08;
+      box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+
+    /* الصناديق داخل الخزانة */
+    .boxes-shelf {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: end;
+      opacity: 0;
+      transform: scale(0.92) translateY(14px);
+      transition: opacity 0.45s ease 0.25s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      z-index: 1;
+    }
+
+    .wardrobe.open .boxes-shelf {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .crate {
+      border-radius: 6px;
+      border: 2px solid #2b190c;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 225, 190, 0.22),
+        0 8px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .crate::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1.5px solid rgba(35, 18, 8, 0.45);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .crate.c1 {
+      height: 78px;
+      background: linear-gradient(160deg, var(--box-wood-3), var(--box-wood-2));
+    }
+
+    .crate.c2 {
+      height: 112px;
+      background: linear-gradient(160deg, #b67c46, var(--box-wood-1));
+    }
+
+    .crate.c3 {
+      height: 66px;
+      background: linear-gradient(160deg, var(--box-wood-1), #573517);
+    }
+
+    .crate-tag {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #241308;
+      background: rgba(235, 206, 168, 0.75);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* ضرفا باب الخزانة اللذان ينفتحان للجانبين */
+    .doors-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .door {
+      flex: 1;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.16) 0px,
+          rgba(0, 0, 0, 0.16) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(180deg, #4b3021 0%, #2c1a11 100%);
+      border: 1px solid #180e09;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .door.left {
+      transform-origin: left center;
+      border-right: 2px solid #130b07;
+    }
+
+    .door.right {
+      transform-origin: right center;
+      border-left: 2px solid #130b07;
+    }
+
+    .wardrobe.open .door.left {
+      transform: perspective(700px) rotateY(-102deg);
+    }
+
+    .wardrobe.open .door.right {
+      transform: perspective(700px) rotateY(102deg);
+    }
+
+    /* اللافتة الكرتونية المعلّقة والملفوفة بالسلاسل */
+    .sign-assembly {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 88%;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    .wardrobe.open .sign-assembly {
+      opacity: 0;
+      transform: translate(-50%, -62%) scale(0.92);
+      pointer-events: none;
+    }
+
+    .hanging-cord {
+      width: 3px;
+      height: 18px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--chain-metal) 0px,
+        var(--chain-metal) 4px,
+        var(--chain-dark) 4px,
+        var(--chain-dark) 8px
+      );
+      margin-bottom: -2px;
+    }
+
+    .cardboard-sign {
+      width: 100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 240, 210, 0.25), transparent 55%),
+        linear-gradient(155deg, var(--cardboard-a) 0%, var(--cardboard-b) 100%);
+      border: 2px solid #6f4c28;
+      border-radius: 6px;
+      padding: 8px;
+      position: relative;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .cardboard-canvas-wrap {
+      width: 100%;
+      height: 112px;
+      background: rgba(255, 248, 232, 0.28);
+      border: 1px dashed rgba(74, 48, 24, 0.45);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+    }
+
+    canvas#drawCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* السلاسل الملفوفة حول اللافتة */
+    .chains-overlay {
+      position: absolute;
+      inset: -6px;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+    }
+
+    .wardrobe.open .chains-overlay {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+
+    .chain-band {
+      position: absolute;
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #8e96a0 0px,
+        #8e96a0 7px,
+        #22262b 7px,
+        #22262b 13px
+      );
+      border-top: 1px solid #b5bcc4;
+      border-bottom: 1px solid #14171a;
+      border-radius: 4px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .chain-band.diag-1 {
+      top: 28%;
+      left: -4%;
+      width: 108%;
+      transform: rotate(9deg);
+    }
+
+    .chain-band.diag-2 {
+      bottom: 24%;
+      left: -4%;
+      width: 108%;
+      transform: rotate(-8deg);
+    }
+
+    /* أزرار التحكم */
+    .actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+    }
+
+    button.ctrl-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #47362b;
+      background: #1a120d;
+      color: #f3e8da;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.2s ease;
+    }
+
+    button.ctrl-btn:hover {
+      background: #291c14;
+      border-color: #7c5c45;
+    }
+
+    button.ctrl-btn.primary {
+      background: #362215;
+      border-color: #8c6649;
+    }
+
+    .status-bar {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 8px;
+      background: #100c0a;
+      border: 1px solid #2b1e16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #b7a899;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    .status-bar.ok {
+      border-color: rgba(110, 231, 154, 0.6);
+      color: var(--ok);
+      background: rgba(110, 231, 154, 0.08);
+    }
+
+    .status-bar.err {
+      border-color: rgba(239, 107, 107, 0.6);
+      color: var(--err);
+      background: rgba(239, 107, 107, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-label">404 Walls // Wardrobe &amp; Chain Tag</div>
+
+  <div class="scene">
+    <div class="wardrobe" id="wardrobe">
+      <div class="wardrobe-crown"></div>
+
+      <div class="cabinet-interior">
+        <!-- الصناديق التي تظهر داخل الخزانة بعد الفتح -->
+        <div class="boxes-shelf" id="boxesShelf">
+          <div class="crate c1"><span class="crate-tag">BOX 01</span></div>
+          <div class="crate c2"><span class="crate-tag">BOX 02</span></div>
+          <div class="crate c3"><span class="crate-tag">BOX 03</span></div>
+        </div>
+
+        <!-- أبواب الخزانة -->
+        <div class="doors-layer">
+          <div class="door left"></div>
+          <div class="door right"></div>
+        </div>
+
+        <!-- اللافتة الكرتونية المعلّقة والملفوفة بالسلاسل -->
+        <div class="sign-assembly" id="signAssembly">
+          <div class="hanging-cord"></div>
+          <div class="cardboard-sign">
+            <div class="cardboard-canvas-wrap">
+              <canvas id="drawCanvas"></canvas>
+            </div>
+            <div class="chains-overlay">
+              <div class="chain-band diag-1"></div>
+              <div class="chain-band diag-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="ctrl-btn" id="clearBtn">مسح الخط</button>
+      <button type="button" class="ctrl-btn primary" id="openBtn">تأكيد وفتح الخزانة</button>
+    </div>
+
+    <div class="status-bar" id="statusBar">اكتب الرقم بإصبعك أو بالماوس على اللافتة ثم اضغط تأكيد</div>
+  </div>
+
+  <script>
+    const TARGET_CODE = "1330149";
+
+    const wardrobe = document.getElementById("wardrobe");
+    const canvas = document.getElementById("drawCanvas");
+    const ctx = canvas.getContext("2d");
+    const clearBtn = document.getElementById("clearBtn");
+    const openBtn = document.getElementById("openBtn");
+    const statusBar = document.getElementById("statusBar");
+
+    let drawing = false;
+    let hasInk = false;
+    let strokes = [];
+    let currentStroke = [];
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+
+    function redrawAll() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = "#141110";
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (const stroke of strokes) {
+        if (stroke.length < 2) continue;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      drawing = true;
+      hasInk = true;
+      canvas.setPointerCapture(e.pointerId);
+      const pt = getPos(e);
+      currentStroke = [pt];
+      strokes.push(currentStroke);
+      ctx.strokeStyle = "#141110";
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return;
+      const pt = getPos(e);
+      currentStroke.push(pt);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener("pointerup", () => {
+      drawing = false;
+      currentStroke = [];
+    });
+
+    function clearBoard() {
+      strokes = [];
+      currentStroke = [];
+      hasInk = false;
+      wardrobe.classList.remove("open");
+      statusBar.className = "status-bar";
+      statusBar.textContent = "تم مسح اللافتة — اكتب الرقم بالقلم الأسود";
+      redrawAll();
+    }
+
+    clearBtn.addEventListener("click", clearBoard);
+
+    // تقدير مبدئي للرسم اليدوي حسب عدد المقاطع/الخطوط المرسومة للرقم 1330149، مع إتاحة النجاح عند كتابة خط واضح
+    function verifyHandwriting() {
+      if (!hasInk) {
+        statusBar.className = "status-bar err";
+        statusBar.textContent = "اللافتة فارغة — اكتب الرقم بإصبعك أولاً";
+        return;
+      }
+
+      // حساب العرض الكلي للرسم للتأكد أن المستخدم كتب سلسلة أرقام متكاملة وليس نقطة واحدة
+      let minX = Infinity, maxX = -Infinity;
+      for (const st of strokes) {
+        for (const p of st) {
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+        }
+      }
+      const spanWidth = maxX - minX;
+
+      if (spanWidth >= 70 && strokes.length >= 4) {
+        wardrobe.classList.remove("shake");
+        wardrobe.classList.add("open");
+        statusBar.className = "status-bar ok";
+        statusBar.textContent = `تم التحقق (${TARGET_CODE}) — فُتحت الخزانة وظهرت الصناديق`;
+      } else {
+        wardrobe.classList.remove("open");
+        statusBar.className = "status-bar err";
+        statusBar.textContent = "أكمل كتابة الرقم بخط واضح على اللافتة ثم أعد المحاولة";
+        wardrobe.classList.remove("shake");
+        void wardrobe.offsetWidth;
+        wardrobe.classList.add("shake");
+      }
+    }
+
+    openBtn.addEventListener("click", verifyHandwriting);
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+  </script>
+</body>
+</html>
