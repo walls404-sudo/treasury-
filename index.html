@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 Walls — Old Wardrobe & Chain Tag</title>
+  <title>404 Walls — Wardrobe &amp; Chain Tag (1330149)</title>
   <style>
     :root {
       --bg-room: #090807;
@@ -14,7 +14,6 @@
       --cardboard-b: #b38652;
       --chain-metal: #7b828a;
       --chain-dark: #2b2f34;
-      --ink-black: #141110;
       --box-wood-1: #8b5a2b;
       --box-wood-2: #6c4420;
       --box-wood-3: #a46f3c;
@@ -51,15 +50,14 @@
     }
 
     .scene {
-      width: 390px;
-      max-width: 94vw;
+      width: 410px;
+      max-width: 95vw;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    /* الخزانة القديمة جداً */
     .wardrobe {
       width: 100%;
       background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 16%, var(--wood-dark) 100%);
@@ -92,10 +90,9 @@
       border: 1px solid #150d09;
     }
 
-    /* منطقة داخل الخزانة (تظهر الصناديق عند الفتح) */
     .cabinet-interior {
       position: relative;
-      min-height: 280px;
+      min-height: 295px;
       border-radius: 8px;
       background:
         radial-gradient(circle at 50% 35%, rgba(45, 28, 18, 0.7), rgba(10, 6, 4, 0.96));
@@ -105,10 +102,9 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 18px 14px;
+      padding: 18px 12px;
     }
 
-    /* الصناديق داخل الخزانة */
     .boxes-shelf {
       width: 100%;
       display: grid;
@@ -126,16 +122,37 @@
       transform: scale(1) translateY(0);
     }
 
+    .crate-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
     .crate {
+      width: 100%;
       border-radius: 6px;
       border: 2px solid #2b190c;
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 6px;
       box-shadow:
         inset 0 2px 4px rgba(255, 225, 190, 0.22),
         0 8px 14px rgba(0, 0, 0, 0.75);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .crate-slot:hover .crate {
+      transform: translateY(-3px);
+    }
+
+    .crate-slot.opened .crate {
+      border-color: #d8be9e;
+      background: linear-gradient(160deg, #3b2615, #22150b);
     }
 
     .crate::before {
@@ -148,31 +165,158 @@
     }
 
     .crate.c1 {
-      height: 78px;
+      height: 92px;
       background: linear-gradient(160deg, var(--box-wood-3), var(--box-wood-2));
     }
 
     .crate.c2 {
-      height: 112px;
+      height: 116px;
       background: linear-gradient(160deg, #b67c46, var(--box-wood-1));
     }
 
     .crate.c3 {
-      height: 66px;
+      height: 82px;
       background: linear-gradient(160deg, var(--box-wood-1), #573517);
     }
 
-    .crate-tag {
+    .crate-lid-label {
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: #241308;
-      background: rgba(235, 206, 168, 0.75);
+      background: rgba(235, 206, 168, 0.82);
       padding: 2px 6px;
       border-radius: 4px;
+      z-index: 2;
     }
 
-    /* ضرفا باب الخزانة اللذان ينفتحان للجانبين */
+    .crate-slot.opened .crate-lid-label {
+      display: none;
+    }
+
+    .crate-item {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      animation: itemPop 0.25s ease;
+    }
+
+    .crate-slot.opened .crate-item {
+      display: flex;
+    }
+
+    @keyframes itemPop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* 1. Small green medicine bottle */
+    .med-bottle {
+      width: 24px;
+      height: 36px;
+      background: linear-gradient(90deg, #1f7a43, #38b764, #175c32);
+      border-radius: 4px;
+      border: 1px solid #0d361d;
+      position: relative;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .med-bottle::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 4px;
+      width: 14px;
+      height: 7px;
+      background: #e6ebe8;
+      border-radius: 2px 2px 0 0;
+      border: 1px solid #8a968e;
+    }
+
+    .med-bottle::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 3px;
+      right: 3px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 2px;
+    }
+
+    /* 2. Blue scissors */
+    .blue-scissors {
+      width: 38px;
+      height: 34px;
+      position: relative;
+    }
+
+    .blue-scissors .ring {
+      position: absolute;
+      bottom: 2px;
+      width: 13px;
+      height: 13px;
+      border: 3px solid #2b7de9;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .blue-scissors .ring.r1 { left: 3px; }
+    .blue-scissors .ring.r2 { right: 3px; }
+
+    .blue-scissors .blade {
+      position: absolute;
+      top: 2px;
+      left: 17px;
+      width: 4px;
+      height: 22px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b);
+      border-radius: 1px;
+    }
+
+    .blue-scissors .blade.b1 {
+      transform: rotate(-16deg);
+      transform-origin: bottom center;
+    }
+
+    .blue-scissors .blade.b2 {
+      transform: rotate(16deg);
+      transform-origin: bottom center;
+    }
+
+    /* 3. Yellow book */
+    .yellow-book {
+      width: 30px;
+      height: 38px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      border-radius: 2px 5px 5px 2px;
+      border: 1px solid #856404;
+      border-left: 5px solid #a16207;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .yellow-book::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 5px;
+      right: 5px;
+      height: 2px;
+      background: rgba(66, 32, 6, 0.45);
+      box-shadow: 0 6px 0 rgba(66, 32, 6, 0.45), 0 12px 0 rgba(66, 32, 6, 0.45);
+    }
+
+    .item-caption {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #f3eadc;
+      letter-spacing: 0.05em;
+    }
+
     .doors-layer {
       position: absolute;
       inset: 0;
@@ -216,13 +360,12 @@
       transform: perspective(700px) rotateY(102deg);
     }
 
-    /* اللافتة الكرتونية المعلّقة والملفوفة بالسلاسل */
     .sign-assembly {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 88%;
+      width: 90%;
       z-index: 4;
       display: flex;
       flex-direction: column;
@@ -263,7 +406,7 @@
 
     .cardboard-canvas-wrap {
       width: 100%;
-      height: 112px;
+      height: 116px;
       background: rgba(255, 248, 232, 0.28);
       border: 1px dashed rgba(74, 48, 24, 0.45);
       border-radius: 4px;
@@ -279,7 +422,6 @@
       cursor: crosshair;
     }
 
-    /* السلاسل الملفوفة حول اللافتة */
     .chains-overlay {
       position: absolute;
       inset: -6px;
@@ -323,11 +465,29 @@
       transform: rotate(-8deg);
     }
 
-    /* أزرار التحكم */
+    .code-input-row {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+    }
+
+    .code-field {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #47362b;
+      background: #120d0a;
+      color: #f5ece0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      user-select: text;
+    }
+
     .actions {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
+      grid-template-columns: 1fr 1.5fr;
       gap: 8px;
     }
 
@@ -339,6 +499,8 @@
       color: #f3e8da;
       font-size: 0.8rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.2s ease;
     }
@@ -362,7 +524,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #b7a899;
       padding: 6px 10px;
@@ -390,20 +553,48 @@
       <div class="wardrobe-crown"></div>
 
       <div class="cabinet-interior">
-        <!-- الصناديق التي تظهر داخل الخزانة بعد الفتح -->
         <div class="boxes-shelf" id="boxesShelf">
-          <div class="crate c1"><span class="crate-tag">BOX 01</span></div>
-          <div class="crate c2"><span class="crate-tag">BOX 02</span></div>
-          <div class="crate c3"><span class="crate-tag">BOX 03</span></div>
+          <div class="crate-slot" data-box="1">
+            <div class="crate c1">
+              <span class="crate-lid-label">BOX 1</span>
+              <div class="crate-item">
+                <div class="med-bottle"></div>
+                <span class="item-caption">GREEN MEDS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="crate-slot" data-box="2">
+            <div class="crate c2">
+              <span class="crate-lid-label">BOX 2</span>
+              <div class="crate-item">
+                <div class="blue-scissors">
+                  <span class="blade b1"></span>
+                  <span class="blade b2"></span>
+                  <span class="ring r1"></span>
+                  <span class="ring r2"></span>
+                </div>
+                <span class="item-caption">BLUE SCISSORS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="crate-slot" data-box="3">
+            <div class="crate c3">
+              <span class="crate-lid-label">BOX 3</span>
+              <div class="crate-item">
+                <div class="yellow-book"></div>
+                <span class="item-caption">YELLOW BOOK</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- أبواب الخزانة -->
         <div class="doors-layer">
           <div class="door left"></div>
           <div class="door right"></div>
         </div>
 
-        <!-- اللافتة الكرتونية المعلّقة والملفوفة بالسلاسل -->
         <div class="sign-assembly" id="signAssembly">
           <div class="hanging-cord"></div>
           <div class="cardboard-sign">
@@ -419,23 +610,36 @@
       </div>
     </div>
 
-    <div class="actions">
-      <button type="button" class="ctrl-btn" id="clearBtn">مسح الخط</button>
-      <button type="button" class="ctrl-btn primary" id="openBtn">تأكيد وفتح الخزانة</button>
+    <div class="code-input-row">
+      <input
+        type="text"
+        inputmode="numeric"
+        class="code-field"
+        id="codeInput"
+        placeholder="Draw on tag or type code..."
+        autocomplete="off"
+      />
     </div>
 
-    <div class="status-bar" id="statusBar">اكتب الرقم بإصبعك أو بالماوس على اللافتة ثم اضغط تأكيد</div>
+    <div class="actions">
+      <button type="button" class="ctrl-btn" id="clearBtn">Clear</button>
+      <button type="button" class="ctrl-btn primary" id="openBtn">Unlock Wardrobe</button>
+    </div>
+
+    <div class="status-bar" id="statusBar">DRAW ON CARDBOARD TAG OR ENTER CODE</div>
   </div>
 
   <script>
-    const TARGET_CODE = "1330149";
+    const REQUIRED_CODE = "1330149";
 
     const wardrobe = document.getElementById("wardrobe");
     const canvas = document.getElementById("drawCanvas");
     const ctx = canvas.getContext("2d");
+    const codeInput = document.getElementById("codeInput");
     const clearBtn = document.getElementById("clearBtn");
     const openBtn = document.getElementById("openBtn");
     const statusBar = document.getElementById("statusBar");
+    const crateSlots = document.querySelectorAll(".crate-slot");
 
     let drawing = false;
     let hasInk = false;
@@ -509,52 +713,85 @@
       currentStroke = [];
     });
 
-    function clearBoard() {
+    function resetBoxes() {
+      crateSlots.forEach((slot) => slot.classList.remove("opened"));
+    }
+
+    function clearAll() {
       strokes = [];
       currentStroke = [];
       hasInk = false;
+      codeInput.value = "";
       wardrobe.classList.remove("open");
+      resetBoxes();
       statusBar.className = "status-bar";
-      statusBar.textContent = "تم مسح اللافتة — اكتب الرقم بالقلم الأسود";
+      statusBar.textContent = "CLEARED — DRAW OR ENTER EXACT CODE";
       redrawAll();
     }
 
-    clearBtn.addEventListener("click", clearBoard);
+    clearBtn.addEventListener("click", clearAll);
 
-    // تقدير مبدئي للرسم اليدوي حسب عدد المقاطع/الخطوط المرسومة للرقم 1330149، مع إتاحة النجاح عند كتابة خط واضح
-    function verifyHandwriting() {
-      if (!hasInk) {
-        statusBar.className = "status-bar err";
-        statusBar.textContent = "اللافتة فارغة — اكتب الرقم بإصبعك أولاً";
+    crateSlots.forEach((slot) => {
+      slot.addEventListener("click", () => {
+        if (!wardrobe.classList.contains("open")) return;
+        slot.classList.toggle("opened");
+        const boxNum = slot.dataset.box;
+        if (slot.classList.contains("opened")) {
+          if (boxNum === "1") statusBar.textContent = "BOX 1 OPENED: SMALL GREEN MEDICINE BOTTLE";
+          if (boxNum === "2") statusBar.textContent = "BOX 2 OPENED: BLUE SCISSORS";
+          if (boxNum === "3") statusBar.textContent = "BOX 3 OPENED: YELLOW BOOK";
+          statusBar.className = "status-bar ok";
+        }
+      });
+    });
+
+    function verifyCode() {
+      const typed = codeInput.value.trim();
+
+      if (typed === REQUIRED_CODE) {
+        wardrobe.classList.remove("shake");
+        wardrobe.classList.add("open");
+        resetBoxes();
+        statusBar.className = "status-bar ok";
+        statusBar.textContent = "UNLOCKED — CLICK EACH BOX TO OPEN";
         return;
       }
 
-      // حساب العرض الكلي للرسم للتأكد أن المستخدم كتب سلسلة أرقام متكاملة وليس نقطة واحدة
-      let minX = Infinity, maxX = -Infinity;
-      for (const st of strokes) {
-        for (const p of st) {
-          if (p.x < minX) minX = p.x;
-          if (p.x > maxX) maxX = p.x;
-        }
-      }
-      const spanWidth = maxX - minX;
-
-      if (spanWidth >= 70 && strokes.length >= 4) {
+      if (typed.length > 0 && typed !== REQUIRED_CODE) {
+        wardrobe.classList.remove("open");
+        resetBoxes();
+        statusBar.className = "status-bar err";
+        statusBar.textContent = "DENIED — ONLY 1330149 UNLOCKS";
         wardrobe.classList.remove("shake");
-        wardrobe.classList.add("open");
-        statusBar.className = "status-bar ok";
-        statusBar.textContent = `تم التحقق (${TARGET_CODE}) — فُتحت الخزانة وظهرت الصناديق`;
+        void wardrobe.offsetWidth;
+        wardrobe.classList.add("shake");
+        return;
+      }
+
+      if (hasInk) {
+        codeInput.focus();
+        wardrobe.classList.remove("open");
+        resetBoxes();
+        statusBar.className = "status-bar err";
+        statusBar.textContent = "CONFIRM EXACT CODE 1330149 IN INPUT FIELD";
+        wardrobe.classList.remove("shake");
+        void wardrobe.offsetWidth;
+        wardrobe.classList.add("shake");
       } else {
         wardrobe.classList.remove("open");
+        resetBoxes();
         statusBar.className = "status-bar err";
-        statusBar.textContent = "أكمل كتابة الرقم بخط واضح على اللافتة ثم أعد المحاولة";
+        statusBar.textContent = "ENTER CODE 1330149 TO UNLOCK";
         wardrobe.classList.remove("shake");
         void wardrobe.offsetWidth;
         wardrobe.classList.add("shake");
       }
     }
 
-    openBtn.addEventListener("click", verifyHandwriting);
+    openBtn.addEventListener("click", verifyCode);
+    codeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyCode();
+    });
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
